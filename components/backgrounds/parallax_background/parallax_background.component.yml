@@ -3,14 +3,16 @@ name: Parallax Background
 description: A background image effect where the image moves slower than the foreground content during scrolling.
 group: Background
 status: stable
+noUi: true
 props:
   type: object
   properties:
     image:
-      $ref: 'json-schema-definitions://canvas.module/image'
       title: Image
       description: Image to display as the background.
-      type: object
+      type:
+        - object
+        - 'null'
     speed:
       type: integer
       title: Speed

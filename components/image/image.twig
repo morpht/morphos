@@ -1,7 +1,7 @@
 {% set image_content %}
   {% if image.src %}
     {% set aspect_ratio = image.width / image.height %}
-    {% set height = (width|default(800) / aspect_ratio)|round %}
+    {% set height = (width|default(image.width) / aspect_ratio)|round %}
     {{ include('canvas:image',
       image|merge({
         width: width|default(image.width),

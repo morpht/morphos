@@ -2,6 +2,7 @@
 name: Banner
 description: A slim, high-visibility strip used for important content such as the title, breadcrumbs and introduction.
 group: Container
+noUi: true
 props:
   type: object
   properties:
@@ -163,15 +164,17 @@ props:
         texture--conic-bottom-start: 'Conic: Bottom start'
         texture--conic-bottom-end: 'Conic: Bottom end'
     featured_image:
-      $ref: json-schema-definitions://canvas.module/image
       title: Featured image
       description: Featured image to show on the side of the banner.
-      type: object
+      type:
+        - object
+        - 'null'
     background_image:
-      $ref: json-schema-definitions://canvas.module/image
       title: Background image
       description: Background image to display.
-      type: object
+      type:
+        - object
+        - 'null'
     overlay:
       type: string
       title: Overlay

@@ -2,14 +2,16 @@ name: Image Background
 description: Applies a decorative or photographic image to the background of a container with overlay options.
 group: Background
 status: stable
+noUi: true
 props:
   type: object
   properties:
     image:
-      $ref: json-schema-definitions://canvas.module/image
       title: Background image
       description: Background image to display.
-      type: object
+      type:
+        - object
+        - 'null'
     position:
       type: string
       title: Image position

@@ -36,14 +36,11 @@
 
 {% set component_preview %}
   <div{{ attributes.addClass(classes) }}>
-    {% if image.src %}
+    {% if image %}
       <figure class="card__image">
-        {{ include('canvas:image', {
-          src: image.src,
-          alt: image.alt,
+        {{ include('morphos:image', {
+          image,
           class: 'object-cover w-full',
-          width: image.width,
-          height: image.height,
         },
           with_context: false
         ) }}
@@ -79,14 +76,11 @@
 
 {% set component_render %}
   <div{{ attributes.addClass(classes) }}>
-    {% if image.src %}
+    {% if image %}
       <figure class="card__image">
-        {{ include('canvas:image', {
-          src: image.src,
-          alt: image.alt,
+        {{ include('morphos:image', {
+          image,
           class: 'object-cover w-full',
-          width: image.width,
-          height: image.height,
         },
           with_context: false
         ) }}

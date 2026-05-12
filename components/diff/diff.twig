@@ -9,31 +9,25 @@
 
 <figure{{ attributes.setAttribute('tabindex', 0).addClass(classes) }}>
   <div class="diff-item-1" role="img" tabindex="0">
-    {% if item_1.src %}
-      {{ include('canvas:image', {
-        src: item_1.src,
-        alt: item_1.alt,
-        width: item_1.width,
-        height: item_1.height,
+    {% if item_1 %}
+      {{ include('morphos:image', {
+        image: item_1,
       },
         with_context: false
       ) }}
     {% endif %}
   </div>
   <div class="diff-item-2" role="img">
-    {% if item_2.src %}
-      {{ include('canvas:image', {
-        src: item_2.src,
-        alt: item_2.alt,
-        width: item_2.width,
-        height: item_2.height,
+    {% if item_2 %}
+      {{ include('morphos:image', {
+        image: item_2,
       },
         with_context: false
       ) }}
     {% endif %}
   </div>
   <div class="diff-resizer"></div>
-  {% if is_preview and item_1.src is empty and item_2.src is empty %}
+  {% if is_preview and item_1 is empty and item_2 is empty %}
     <div class="p-8 text-center text-base-content/50 min-w-3">
       Select images using the panel on the right.
     </div>

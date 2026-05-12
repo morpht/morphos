@@ -3,6 +3,7 @@ name: Card
 description: A versatile UI container for grouping related information into a single visual unit.
 group: Display
 status: stable
+noUi: true
 props:
   type: object
   properties:
@@ -21,10 +22,11 @@ props:
       examples:
         - 3
     image:
-      $ref: json-schema-definitions://canvas.module/image
       title: Image
       description: The image to display in the card.
-      type: object
+      type:
+        - object
+        - 'null'
     body:
       type: string
       title: Body

@@ -3,19 +3,22 @@ name: Diff
 description: A visual comparison tool used to show differences between two images.
 group: Content
 status: stable
+noUi: true
 props:
   type: object
   properties:
     item_1:
-      $ref: json-schema-definitions://canvas.module/image
       title: Item 1
-      type: object
       description: Add image item.
+      type:
+        - object
+        - 'null'
     item_2:
-      $ref: json-schema-definitions://canvas.module/image
       title: Item 2
-      type: object
       description: Add image item.
+      type:
+        - object
+        - 'null'
 libraryOverrides:
   dependencies:
     - core/drupal
