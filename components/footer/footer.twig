@@ -1,7 +1,7 @@
 {% set is_preview = canvas_is_preview or in_preview %}
 
-{% set container_attributes = create_attribute() %}
-{% set overlay_attributes = create_attribute() %}
+{% set container_attributes = container_attributes ?: create_attribute() %}
+{% set overlay_attributes = overlay_attributes ?: create_attribute() %}
 
 {% set margin = [
   margin_top == '0' ? 'mt-0',

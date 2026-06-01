@@ -41,7 +41,12 @@
   }
 }
 
-.card__info,
+.card__info {
+  @apply uppercase;
+
+  color: var(--foreground-weak);
+}
+
 .card__date {
   color: var(--foreground-weak);
 }

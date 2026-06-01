@@ -56,16 +56,18 @@
 
   /* Submenu panel - hidden by default */
   .megamenu__sub-nav {
-    @apply pointer-events-none invisible absolute top-[100%] right-0 left-0 z-50 overflow-hidden p-4 shadow-lg;
+    @apply pointer-events-none invisible absolute top-[100%] right-0 left-0 z-50 grid overflow-hidden shadow-lg;
 
-    background-color: var(--background-strong);
-    display: grid;
     grid-template-rows: 0fr;
-    transition:
-      grid-template-rows 0.3s ease-in-out,
-      visibility 0.3s ease-in-out;
     border-bottom-left-radius: var(--radius-box, 0.5rem);
     border-bottom-right-radius: var(--radius-box, 0.5rem);
+    background-color: var(--background-strong);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        grid-template-rows 0.3s ease-in-out,
+        visibility 0.3s ease-in-out;
+    }
   }
 
   /* Open state (applied by JS plugin) */
@@ -73,6 +75,17 @@
     @apply pointer-events-auto visible;
 
     grid-template-rows: 1fr;
+  }
+
+  .megamenu__sub-nav-container {
+    @apply p-4;
+
+    /* Critical
+     * To support grid-template-rows transition
+     * allows the row to shrink to 0, prevents content from forcing a min-height.
+     */
+    overflow: hidden;
+    min-height: 0;
   }
 
   /* Panel title */

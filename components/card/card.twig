@@ -1,7 +1,7 @@
 {% set is_preview = canvas_is_preview or in_preview %}
 
-{% set body_attributes = create_attribute() %}
-{% set action_attributes = create_attribute() %}
+{% set body_attributes = body_attributes ?: create_attribute() %}
+{% set action_attributes = action_attributes ?: create_attribute() %}
 
 {% set slot_badge_items %}{% block badge_items %}{% endblock %}{% endset %}
 {% set slot_body_items %}{% block body_items %}{% endblock %}{% endset %}

@@ -24,8 +24,7 @@
   @apply z-2;
 }
 
-.component__container,
-.component__content {
+.component__container {
   @apply z-3;
 }
 

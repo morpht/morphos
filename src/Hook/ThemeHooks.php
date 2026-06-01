@@ -9,7 +9,6 @@ use Drupal\Core\Extension\ThemeExtensionList;
 use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\canvas\Entity\ContentTemplate;
-use Drupal\views\ViewExecutable;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -84,18 +83,6 @@ final class ThemeHooks {
       $variables['header_sticky'] = $skins[$active_skin]['settings']['header_sticky'] ?? FALSE;
       $variables['footer_sticky'] = $skins[$active_skin]['settings']['footer_sticky'] ?? FALSE;
     }
-  }
-
-  /**
-   * Implements template_preprocess_views_view().
-   */
-  #[Hook('preprocess_views_view')]
-  #[Hook('preprocess_views_view_unformatted')]
-  public function preprocessView(array &$variables): void {
-    $view = $variables['view'];
-    assert($view instanceof ViewExecutable);
-    $view_tags = preg_split('/\s+/', $view->storage->get('tag'));
-    $variables['snap'] = in_array('snap', $view_tags, TRUE);
   }
 
   /**

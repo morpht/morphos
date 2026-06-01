@@ -12,7 +12,7 @@ use Drupal\Core\Form\FormStateInterface;
  */
 function _theme_licence(&$form, FormStateInterface $form_state): void {
   $themeSettingsProvider = \Drupal::service('Drupal\Core\Extension\ThemeSettingsProvider');
-  $licence_url = 'https://docs.morpht.com/convivial-gov';
+  $licence_url = 'https://docs.morpht.com/convivial-gov/important-links#purchase';
   $licence_accepted = $themeSettingsProvider->getSetting('licence.licence_accept');
 
   $form['licence'] = [

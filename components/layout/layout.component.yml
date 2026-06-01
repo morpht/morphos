@@ -238,3 +238,8 @@ slots:
   behaviors:
     title: Behaviors
     description: Add behavior items to this slot.
+
+libraryOverrides:
+  css:
+    component:
+      ../../dist/css/layout.css: { minified: true }

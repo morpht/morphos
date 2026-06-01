@@ -1,4 +1,4 @@
-{% set classes = ['pager', 'my-6'] %}
+{% set classes = ['pager', 'py-6'] %}
 
 {% if items %}
   <nav class="{{ classes|join(' ') }}" role="navigation" aria-labelledby="{{ heading_id }}">
@@ -57,7 +57,7 @@
       {# Now generate the actual pager piece. #}
       {% for key, item in items.pages %}
         {% set title = current == key ? 'Current page'|t : 'Go to page @key'|t({'@key': key}) %}
-        {% set page_classes = current == key ? 'btn btn-default join-item' : 'btn join-item' %}
+        {% set page_classes = current == key ? 'btn btn-active btn-default join-item' : 'btn join-item' %}
         <a
           href="{{ item.href }}"
           title="{{ title }}"

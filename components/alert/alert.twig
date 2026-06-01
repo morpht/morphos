@@ -1,6 +1,6 @@
 {% set is_preview = canvas_is_preview or in_preview %}
 
-{% set alert_action_attributes = create_attribute() %}
+{% set alert_action_attributes = alert_action_attributes ?: create_attribute() %}
 
 {% set slot_buttons %}{% block buttons %}{% endblock %}{% endset %}
 

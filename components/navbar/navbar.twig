@@ -1,6 +1,6 @@
 {% set is_preview = canvas_is_preview or in_preview %}
 
-{% set navbar_container_attributes = create_attribute() %}
+{% set navbar_container_attributes = navbar_container_attributes ?: create_attribute() %}
 
 {% set slot_start %}{% block start %}{% endblock %}{% endset %}
 {% set slot_center %}{% block center %}{% endblock %}{% endset %}

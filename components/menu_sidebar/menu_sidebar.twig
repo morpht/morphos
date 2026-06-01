@@ -49,7 +49,6 @@
   {% if items %}
     {% set menu_items %}
       {% for item in items %}
-        {% set is_expanded = expand_all or item.in_active_trail ? true : false %}
         {% set toggle_wrapper_classes = [
           'menu-sidebar__toggle-wrapper',
           'flex',
@@ -58,16 +57,16 @@
         {% set icon_collapsed_classes = [
           'menu-sidebar__icon',
           'menu-sidebar__icon--collapsed',
-          is_expanded ? 'hidden',
+          item.in_active_trail ? 'hidden',
         ] %}
         {% set icon_expanded_classes = [
           'menu-sidebar__icon',
           'menu-sidebar__icon--expanded',
-          not is_expanded ? 'hidden',
+          not item.in_active_trail ? 'hidden',
         ] %}
         {% set dropdown_classes = [
           'menu-dropdown',
-          is_expanded ? 'menu-dropdown-show',
+          item.in_active_trail ? 'menu-dropdown-show',
         ] %}
 
         <li{{ item.attributes }}>
@@ -83,13 +82,13 @@
               <button
                 class="{{ toggle_button_classes|join(' ') }}"
                 aria-label="Toggle button for {{ item.title }} submenu"
-                aria-expanded="{{ is_expanded ? 'true' : 'false' }}"
+                aria-expanded="{{ item.in_active_trail ? 'true' : 'false' }}"
               >
                 <span class="{{ icon_collapsed_classes|join(' ') }}">
                   {{ include(
                     '@morphos/components/icon/icon.twig',
                     {
-                      icon: 'caret-up',
+                      icon: 'caret-down',
                       icon_size: 'icon-size--xs'
                     },
                     with_context: false
@@ -99,7 +98,7 @@
                   {{ include(
                     '@morphos/components/icon/icon.twig',
                     {
-                      icon: 'caret-down',
+                      icon: 'caret-up',
                       icon_size: 'icon-size--xs'
                     },
                     with_context: false

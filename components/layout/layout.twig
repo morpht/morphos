@@ -1,10 +1,10 @@
 {% set is_preview = canvas_is_preview or in_preview %}
 
-{% set container_attributes = create_attribute() %}
-{% set content_attributes = create_attribute() %}
-{% set sidebar_attributes = create_attribute() %}
-{% set bottom_attributes = create_attribute() %}
-{% set overlay_attributes = create_attribute() %}
+{% set container_attributes = container_attributes ?: create_attribute() %}
+{% set content_attributes = content_attributes ?: create_attribute() %}
+{% set sidebar_attributes = sidebar_attributes ?: create_attribute() %}
+{% set bottom_attributes = bottom_attributes ?: create_attribute() %}
+{% set overlay_attributes = overlay_attributes ?: create_attribute() %}
 
 {% set slot_main %}{% block main %}{% endblock %}{% endset %}
 {% set slot_side %}{% block side %}{% endblock %}{% endset %}
@@ -48,8 +48,7 @@
 
 {% set classes = [
   'layout',
-  'component',
-  is_preview ? 'component--preview',
+  is_preview ? 'layout--preview',
   palette,
   texture,
   overlay ? 'has-overlay',
@@ -57,7 +56,6 @@
 
 {% set container_classes = [
   'layout__container',
-  'component__container',
   'grid',
   'grid-cols-12',
   'gap-4 lg:gap-6',
@@ -117,7 +115,7 @@
   'order-3'
 ] %}
 
-{% set component_preview %}
+{% set layout_preview %}
   <div{{ attributes.addClass(classes) }}>
     <div{{ container_attributes.addClass(container_classes) }}>
       <div{{ content_attributes.addClass(content_classes) }}>
@@ -132,17 +130,17 @@
         {{ slot_bottom }}
       </div>
     </div>
-    <div class="component__backgrounds">
+    <div class="layout__backgrounds">
       {{ slot_backgrounds }}
     </div>
-    <div{{ overlay_attributes.addClass('component__overlay', overlay) }}></div>
-    <div class="component__behaviors">
+    <div{{ overlay_attributes.addClass('layout__overlay', overlay) }}></div>
+    <div class="layout__behaviors">
       {{ slot_behaviors }}
     </div>
   </div>
 {% endset %}
 
-{% set component_render %}
+{% set layout_render %}
   <div{{ attributes.addClass(classes) }}>
     <div{{ container_attributes.addClass(container_classes) }}>
       <div{{ content_attributes.addClass(content_classes) }}>
@@ -162,19 +160,19 @@
       {% endif %}
     </div>
     {% if slot_backgrounds|render|striptags('<drupal-render-placeholder><img><figure><div><button>')|trim %}
-      <div class="component__backgrounds">
+      <div class="layout__backgrounds">
         {{ slot_backgrounds }}
       </div>
     {% endif %}
     {% if overlay %}
-      <div{{ overlay_attributes.addClass('component__overlay', overlay) }}></div>
+      <div{{ overlay_attributes.addClass('layout__overlay', overlay) }}></div>
     {% endif %}
     {% if slot_behaviors|render|striptags('<drupal-render-placeholder><img><figure><div><button>')|trim %}
-      <div class="component__behaviors">
+      <div class="layout__behaviors">
         {{ slot_behaviors }}
       </div>
     {% endif %}
   </div>
 {% endset %}
 
-{{ is_preview ? component_preview : component_render }}
+{{ is_preview ? layout_preview : layout_render }}

@@ -6,6 +6,21 @@
 
 @reference "../tailwindcss";
 
+.page__top,
+.page__header {
+  @apply relative z-1;
+}
+
+.page__banner,
+.page__main {
+  @apply relative z-0;
+}
+
+.page__bottom,
+.page__footer {
+  @apply relative z-1;
+}
+
 .page__main {
   background-color: var(--background, #fff);
 }

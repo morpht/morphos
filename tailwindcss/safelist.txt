@@ -18,7 +18,7 @@ list list-row list-col-wrap list-col-grow
 stats stat stat-title stat-value stat-desc stat-figure stat-actions stats-horizontal stats-vertical
 status status-neutral status-primary status-secondary status-accent status-info status-success status-warning status-error status-xs status-sm status-md status-lg status-xl
 table table-zebra table-pin-rows table-pin-cols table-xs table-sm table-md table-lg table-xl
-text-rotate
+text-rotate text-left text-center text-right
 timeline timeline-start timeline-middle timeline-end timeline-snap-icon timeline-box timeline-compact timeline-horizontal timeline-vertical
 breadcrumbs
 dock dock-label dock-active dock-xs dock-sm dock-md dock-lg dock-xl

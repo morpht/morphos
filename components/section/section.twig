@@ -1,13 +1,13 @@
 {% set is_preview = canvas_is_preview or in_preview %}
 
-{% set container_attributes = create_attribute() %}
-{% set container_inner_attributes = create_attribute() %}
-{% set header_attributes = create_attribute() %}
-{% set header_content_attributes = create_attribute() %}
-{% set intro_attributes = create_attribute() %}
-{% set main_attributes = create_attribute() %}
-{% set content_attributes = create_attribute() %}
-{% set overlay_attributes = create_attribute() %}
+{% set container_attributes = container_attributes ?: create_attribute() %}
+{% set container_inner_attributes = container_inner_attributes ?: create_attribute() %}
+{% set header_attributes = header_attributes ?: create_attribute() %}
+{% set header_content_attributes = header_content_attributes ?: create_attribute() %}
+{% set intro_attributes = intro_attributes ?: create_attribute() %}
+{% set main_attributes = main_attributes ?: create_attribute() %}
+{% set content_attributes = content_attributes ?: create_attribute() %}
+{% set overlay_attributes = overlay_attributes ?: create_attribute() %}
 
 {% set slot_header_items %}{% block header_items %}{% endblock %}{% endset %}
 {% set slot_main_items %}{% block main_items %}{% endblock %}{% endset %}

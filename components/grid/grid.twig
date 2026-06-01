@@ -1,8 +1,8 @@
 {% set is_preview = canvas_is_preview or in_preview %}
 
-{% set container_attributes = create_attribute() %}
-{% set container_inner_attributes = create_attribute() %}
-{% set overlay_attributes = create_attribute() %}
+{% set container_attributes = container_attributes ?: create_attribute() %}
+{% set container_inner_attributes = container_inner_attributes ?: create_attribute() %}
+{% set overlay_attributes = overlay_attributes ?: create_attribute() %}
 
 {% set slot_backgrounds %}{% block backgrounds %}{% endblock %}{% endset %}
 {% set slot_behaviors %}{% block behaviors %}{% endblock %}{% endset %}

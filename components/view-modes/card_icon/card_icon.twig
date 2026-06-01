@@ -1,4 +1,4 @@
-{% set body_attributes = create_attribute() %}
+{% set body_attributes = body_attributes ?: create_attribute() %}
 {% set alignment_classes = icon_align == 'center' ? 'items-center text-center' %}
 
 {% set classes = [

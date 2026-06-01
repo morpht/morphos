@@ -19,16 +19,12 @@
 }
 
 .views-search {
-  .view-filters {
-    @apply mb-4 lg:mb-6;
-  }
-
-  * + .view-filters {
+  * + .views-exposed-form {
     @apply mt-4;
   }
 
   .views-exposed-form {
-    @apply join w-full;
+    @apply join mb-4 w-full lg:mb-6;
 
     .form-item {
       @apply join-item flex-grow;

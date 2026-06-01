@@ -1,6 +1,6 @@
 {% set is_preview = canvas_is_preview or in_preview %}
 
-{% set figure_attributes = create_attribute() %}
+{% set figure_attributes = figure_attributes ?: create_attribute() %}
 
 {% set classes = [
   'stat',

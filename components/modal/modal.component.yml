@@ -33,5 +33,8 @@ libraryOverrides:
   dependencies:
     - core/drupal
     - core/once
+  css:
+    component:
+      ../../dist/css/modal.css: { minified: true }
   js:
     ../../dist/js/modal.js: { minified: true }

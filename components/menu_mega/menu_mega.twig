@@ -75,13 +75,15 @@
           {% if item.below %}
             {% if menu_level == 0 %}
               <div class="megamenu__sub-nav megamenu__sub-nav--cols-{{ cols }}">
-                <div class="megamenu__sub-nav-title">
-                  {{ link(item.title, item.url) }}
-                  {% if item.original_link.description %}
-                    <span class="megamenu__description">{{ item.original_link.description }}</span>
-                  {% endif %}
+                <div class="megamenu__sub-nav-container">
+                  <div class="megamenu__sub-nav-title">
+                    {{ link(item.title, item.url) }}
+                    {% if item.original_link.description %}
+                      <span class="megamenu__description">{{ item.original_link.description }}</span>
+                    {% endif %}
+                  </div>
+                  {{ menus.menu_links(item.below, attributes, menu_level + 1, cols, []) }}
                 </div>
-                {{ menus.menu_links(item.below, attributes, menu_level + 1, cols, []) }}
               </div>
             {% else %}
               {{ menus.menu_links(item.below, attributes, menu_level + 1, cols, []) }}

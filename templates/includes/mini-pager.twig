@@ -1,4 +1,4 @@
-{% set classes = ['pager', 'my-6'] %}
+{% set classes = ['pager', 'py-6'] %}
 
 {% if items.previous or items.next %}
   <nav class="{{ classes|join(' ') }}" role="navigation" aria-labelledby="{{ heading_id }}">
@@ -27,7 +27,7 @@
         </a>
       {% endif %}
       {% if items.current %}
-        <span class="btn join-item">
+        <span class="btn btn-active btn-default join-item">
           {% trans %}Page {{ items.current }}{% endtrans %}
         </span>
       {% endif %}
