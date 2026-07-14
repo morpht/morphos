@@ -4,11 +4,14 @@
  * Copyright (c) 2026 Morpht Pty Ltd
  */
 
-/* Ensure slider has a minimum height for Canvas visibility */
 .slider {
+  --swiper-navigation-size: 44px;
+  --swiper-theme-color: var(--link);
+
   width: 100%;
 }
 
+/* Ensure slider has a minimum height for Canvas visibility */
 .slider--preview {
   min-height: 100px;
 }
@@ -23,5 +26,3 @@
   height: auto;
   object-fit: cover;
 }
-
-/* Vertical mode: height is set dynamically by JS based on tallest slide */

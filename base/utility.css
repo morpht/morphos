@@ -6,12 +6,18 @@
 
 @reference '../tailwindcss';
 
-@layer utilities {
-  .visually-hidden {
-    @apply sr-only;
-  }
+.visually-hidden {
+  @apply sr-only;
+}
 
-  .visually-hidden-focusable {
-    @apply sr-only focus:not-sr-only;
-  }
+.visually-hidden-focusable {
+  @apply sr-only focus:not-sr-only;
+}
+
+.align-left {
+  @apply float-start;
+}
+
+.align-right {
+  @apply float-end;
 }

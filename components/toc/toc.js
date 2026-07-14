@@ -12,12 +12,16 @@
         const headingLevels = el.dataset.headingLevels;
         const ignoreSelector = el.dataset.ignoreSelector || '';
 
-        if (!contentSelector || !headingLevels) return;
+        if (!contentSelector || !headingLevels) {
+          return;
+        }
 
         const headingSelector = headingLevels.split(',').join(', ');
 
         const contentElement = document.querySelector(contentSelector);
-        if (!contentElement) return;
+        if (!contentElement) {
+          return;
+        }
 
         // Generate IDs for headings that don't have them.
         contentElement.querySelectorAll(headingSelector).forEach((heading) => {
@@ -31,11 +35,16 @@
         });
 
         const tocBody = el.querySelector('.toc__body') || el;
+        const prefersReducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)',
+        ).matches;
+
         tocbot.init({
           tocElement: tocBody,
           contentSelector,
           headingSelector,
           ignoreSelector,
+          scrollSmooth: !prefersReducedMotion,
         });
       });
     },

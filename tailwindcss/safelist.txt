@@ -3,7 +3,6 @@ dropdown dropdown-content dropdown-start dropdown-center dropdown-end dropdown-t
 fab fab-close fab-main-action fab-flower
 modal modal-box modal-action modal-backdrop modal-toggle modal-open modal-top modal-middle modal-bottom modal-start modal-end
 swap swap-on swap-off swap-indeterminate swap-active swap-rotate swap-flip
-collapse collapse-title collapse-content collapse-arrow collapse-plus collapse-open collapse-close
 avatar avatar-group avatar-online avatar-offline avatar-placeholder
 badge badge-outline badge-dash badge-soft badge-ghost badge-neutral badge-primary badge-secondary badge-accent badge-info badge-success badge-warning badge-error badge-xs badge-sm badge-md badge-lg badge-xl
 card-title card-body  card-actions card-border card-dash card-side card-xs card-sm card-md card-lg card-xl
@@ -15,6 +14,7 @@ diff diff-item-1 diff-item-2 diff-resizer
 hover-3d
 hover-gallery
 list list-row list-col-wrap list-col-grow
+list-disc list-decimal list-none
 stats stat stat-title stat-value stat-desc stat-figure stat-actions stats-horizontal stats-vertical
 status status-neutral status-primary status-secondary status-accent status-info status-success status-warning status-error status-xs status-sm status-md status-lg status-xl
 table table-zebra table-pin-rows table-pin-cols table-xs table-sm table-md table-lg table-xl
@@ -63,5 +63,5 @@ gap-1 gap-2 gap-3 gap-4 gap-5 gap-6 gap-7 gap-8 gap-9 gap-10 gap-11 gap-12 gap-1
 opacity-0 opacity-10 opacity-20 opacity-25 opacity-30 opacity-40 opacity-50 opacity-60 opacity-70 opacity-75 opacity-80 opacity-90 opacity-100
 uppercase lowercase capitalize normal-case
 prose prose-sm prose-base prose-lg prose-xl prose-2xl prose-gray prose-slate prose-zinc prose-neutral prose-stone
-mx-auto my-auto mt-auto mb-auto ml-auto mr-auto
+mx-auto my-auto mt-auto mb-auto ml-auto mr-auto ms-auto me-auto
 max-w-3/4 max-w-2/3 max-w-1/2 max-w-[80%]

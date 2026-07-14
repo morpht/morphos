@@ -7,6 +7,8 @@
 @reference "../tailwindcss";
 
 .breadcrumbs {
+  @apply overflow-x-visible;
+
   li + li {
     &:before {
       @apply mx-3 opacity-100;

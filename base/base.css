@@ -9,6 +9,12 @@
   --spacing: 0.25rem;
 }
 
+html {
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   color: var(--foreground);
   background-color: var(--background);

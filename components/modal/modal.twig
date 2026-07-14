@@ -8,7 +8,6 @@
     <div class="modal-component__action">
       {{ slot_action_item }}
     </div>
-
     <div class="min-h-20">
       {{ slot_box_items }}
     </div>
@@ -20,9 +19,11 @@
     <div class="modal-component__action">
       {{ slot_action_item }}
     </div>
-
     <div class="modal-component__dialog modal">
       <div class="modal-box">
+        <div class="modal-component__body">
+          {{ slot_box_items }}
+        </div>
         <button
           type="button" class="modal-component__close btn btn-sm btn-circle btn-ghost absolute right-2 rtl:right-[unset] rtl:left-2 top-2"
           aria-label="Close">
@@ -33,9 +34,6 @@
             with_context: false
           ) }}
         </button>
-        <div class="modal-component__body">
-          {{ slot_box_items }}
-        </div>
       </div>
     </div>
   </div>

@@ -69,11 +69,11 @@ figure {
     @apply @lg/html-content:w-1/3;
 
     &.align-right {
-      @apply @lg/html-content:ml-6;
+      @apply @lg/html-content:ms-6;
     }
 
     &.align-left {
-      @apply @lg/html-content:mr-6;
+      @apply @lg/html-content:me-6;
     }
   }
 
@@ -81,11 +81,11 @@ figure {
     @apply @2xl/html-content:w-1/2;
 
     &.align-right {
-      @apply @2xl/html-content:ml-6;
+      @apply @2xl/html-content:ms-6;
     }
 
     &.align-left {
-      @apply @2xl/html-content:mr-6;
+      @apply @2xl/html-content:me-6;
     }
   }
 
@@ -116,11 +116,11 @@ figure {
       @apply @lg/html-content:w-1/3;
 
       &.align-right {
-        @apply @lg/html-content:ml-6;
+        @apply @lg/html-content:ms-6;
       }
 
       &.align-left {
-        @apply @lg/html-content:mr-6;
+        @apply @lg/html-content:me-6;
       }
     }
 
@@ -128,11 +128,11 @@ figure {
       @apply @2xl/html-content:w-1/2;
 
       &.align-right {
-        @apply @2xl/html-content:ml-6;
+        @apply @2xl/html-content:ms-6;
       }
 
       &.align-left {
-        @apply @2xl/html-content:mr-6;
+        @apply @2xl/html-content:me-6;
       }
     }
   }
